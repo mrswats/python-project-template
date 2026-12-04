@@ -1,9 +1,9 @@
 [project]
 name = "awesome-python-project"
 version = "0.1.0"
-description = ""
+description = "Your awesome python project description here."
 readme = "README.md"
-requires-python = ">=3.14.1"
+requires-python = ">=3.15"
 license = { file = "LICENSE" }
 dependencies = []
 
@@ -21,11 +21,18 @@ test = [
 requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
 
+[tool.black]
+line-length = 99
+target_version = ['py315']
+
 [tool.setuptools.packages]
 find = {}
 
 [tool.autoflake]
 recursive = true
+in-place = true
+remove-all-unused-imports = true
+remove-duplicate-keys = true
 
 [tool.mypy]
 files = "."
